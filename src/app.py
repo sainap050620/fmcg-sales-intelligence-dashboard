@@ -67,8 +67,8 @@ total_margin = filtered_df["GrossMargin"].sum()
 overall_margin_pct = (total_margin / total_revenue * 100) if total_revenue > 0 else 0
 total_units = filtered_df["UnitsSold"].sum()
 
-col1.metric("Net Revenue", f"${total_revenue:,.2f}")
-col2.metric("Gross Margin", f"${total_margin:,.2f}")
+col1.metric("Net Revenue", f"${total_revenue / 1e6:,.1f}M")
+col2.metric("Gross Margin", f"${total_margin / 1e6:,.1f}M")
 col3.metric("Gross Margin %", f"{overall_margin_pct:.1f}%")
 col4.metric("Units Sold", f"{total_units:,}")
 
