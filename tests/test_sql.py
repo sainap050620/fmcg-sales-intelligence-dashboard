@@ -21,8 +21,8 @@ def test_documented_figures(results):
     channels, months, promo, categories = results
     assert channels["total_orders"].sum() == 1_232
     assert channels["total_units_sold"].sum() == 58_115_627
-    assert channels["net_revenue_eur"].sum() == pytest.approx(111570739.25)
-    assert channels["gross_margin_eur"].sum() == pytest.approx(29060238.23)
+    assert channels["net_revenue_usd"].sum() == pytest.approx(111570739.25)
+    assert channels["gross_margin_usd"].sum() == pytest.approx(29060238.23)
     assert months.iloc[-1]["mom_growth_pct"] == pytest.approx(-13.93)
     assert promo.iloc[0]["Category"] == "Beverages"
     assert promo.iloc[0]["promo_lift_pct"] == pytest.approx(-21.58)

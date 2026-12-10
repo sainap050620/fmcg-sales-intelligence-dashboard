@@ -18,7 +18,7 @@ A Power BI rebuild of the Streamlit dashboard in this repo. It uses the same sta
 2. Open `FMCG_Sales_Intelligence.pbip`.
 3. A PBIP stores no data, so click **Refresh**. When asked how to connect to
    `raw.githubusercontent.com`, choose **Anonymous**.
-   If Power BI then asks for **privacy levels**, choose **Public** (the data is public and synthetic)
+   If Power BI then asks for **privacy levels**, choose **Public** (the data is public)
    and click **Save**.
 4. To load local files instead: Home, Transform data, Manage parameters, set `DataBaseUrl`
    to the full path of `data\processed` in your clone (for example
