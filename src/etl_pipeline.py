@@ -12,8 +12,8 @@ def check_data_quality(df: pd.DataFrame) -> None:
 def run_pipeline():
     raw_path = "data/raw_fmcg_data.csv"
     if not os.path.exists(raw_path):
-        from data.generate_data import generate_fmcg_dataset
-        generate_fmcg_dataset()
+        from data.dominicks import build_raw
+        build_raw()
 
     df = pd.read_csv(raw_path)
 

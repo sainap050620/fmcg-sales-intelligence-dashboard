@@ -19,12 +19,12 @@ def test_all_four_queries_run(results):
 def test_documented_figures(results):
     """These figures are quoted in the READMEs."""
     channels, months, promo, categories = results
-    assert channels["total_orders"].sum() == 10_000
-    assert channels["total_units_sold"].sum() == 82_485
-    assert channels["net_revenue_eur"].sum() == pytest.approx(129_566.76)
-    assert channels["gross_margin_eur"].sum() == pytest.approx(52_464.10)
-    assert months.iloc[-1]["mom_growth_pct"] == pytest.approx(19.28)
-    assert promo.iloc[0]["Category"] == "Snacks"
-    assert promo.iloc[0]["promo_lift_pct"] == pytest.approx(105.93)
-    assert categories.iloc[0]["Category"] == "Dairy"
-    assert categories.iloc[0]["pct_of_total_revenue"] == pytest.approx(38.20)
+    assert channels["total_orders"].sum() == 1_232
+    assert channels["total_units_sold"].sum() == 58_115_627
+    assert channels["net_revenue_eur"].sum() == pytest.approx(111570739.25)
+    assert channels["gross_margin_eur"].sum() == pytest.approx(29060238.23)
+    assert months.iloc[-1]["mom_growth_pct"] == pytest.approx(-13.93)
+    assert promo.iloc[0]["Category"] == "Beverages"
+    assert promo.iloc[0]["promo_lift_pct"] == pytest.approx(-21.58)
+    assert categories.iloc[0]["Category"] == "Beverages"
+    assert categories.iloc[0]["pct_of_total_revenue"] == pytest.approx(52.41)

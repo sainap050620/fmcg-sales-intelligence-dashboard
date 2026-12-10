@@ -3,16 +3,16 @@
 [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://fmcg-sales-intelligence.streamlit.app/)  
 **Live demo:** https://fmcg-sales-intelligence.streamlit.app/
 
-An end-to-end analytics project for an omnichannel retail business: raw transaction logs → **ETL with data-quality checks** → **star-schema data model** → **analytical SQL layer** → interactive **Streamlit** dashboard and **Power BI** report.
+An end-to-end analytics project for a grocery retailer: weekly scanner-data summaries → **ETL with data-quality checks** → **star-schema data model** → **analytical SQL layer** → interactive **Streamlit** dashboard and **Power BI** report.
 
-> The dataset is **synthetic** (10,000 seeded transactions for 2025), generated so the project is fully reproducible.
+> The dataset is **real**: 1995 weekly scanner data from [Dominick's Finer Foods](https://www.chicagobooth.edu/research/kilts/research-data/dominicks) (Kilts Center for Marketing, University of Chicago Booth School of Business; academic-use data, please acknowledge the Kilts Center). It covers 5 Dominick's categories grouped into 3: Beverages (soft drinks, beer), Snacks (snack crackers, cookies) and Dairy (cheese), summarised to 1,232 rows (week x category x store cluster x promo flag). The raw files are not stored here. Dominick's has no sales channels, so `Channel` is the store cluster (A-D). Amounts are US dollars, not euros. Rows with missing or implausible margins are dropped.
 
 ![Streamlit dashboard with KPI cards, monthly revenue trend, category revenue and promotional uplift table](docs/dashboard.png)
 
 ## 🏗️ Architecture
 
 ```
-data/generate_data.py      raw transaction log (CSV)
+data/dominicks.py          Dominick's download + weekly summary (CSV)
         │
         ▼
 src/etl_pipeline.py        data-quality checks → dimension & fact tables
@@ -29,10 +29,10 @@ data/processed/            star schema (fact_sales + 3 dimensions)
 
 | Table | Grain / Content | Key columns |
 |---|---|---|
-| `fact_sales` | One row per transaction line item | `TransactionID`, `date_id`, `product_id`, `channel_id`, `UnitsSold`, `NetRevenue`, `GrossMargin`, `MarginPct`, `IsPromo` |
-| `dim_date` | One row per calendar day | `date_id`, `full_date`, `year`, `month`, `year_month`, `day_of_week` |
+| `fact_sales` | One row per week, category, store cluster and promo flag | `TransactionID`, `date_id`, `product_id`, `channel_id`, `UnitsSold`, `NetRevenue`, `GrossMargin`, `MarginPct`, `IsPromo` |
+| `dim_date` | One row per week start date (Thursday) | `date_id`, `full_date`, `year`, `month`, `year_month`, `day_of_week` |
 | `dim_product` | Product category | `product_id`, `Category` |
-| `dim_channel` | Sales channel (Supermarket, Discounter, E-Commerce, Convenience) | `channel_id`, `Channel` |
+| `dim_channel` | Store cluster A-D (used as the sales channel) | `channel_id`, `Channel` |
 
 ## ✅ Data-Quality Checks
 
@@ -81,8 +81,8 @@ python -m venv venv
 source venv/bin/activate          # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 
-# 1. (optional) regenerate raw data and rebuild the star schema
-python -c "from data.generate_data import generate_fmcg_dataset; generate_fmcg_dataset()"
+# 1. (optional) re-download Dominick's (~270 MB, needs `pip install requests`) and rebuild the star schema
+python -m data.dominicks --refresh
 python -m src.etl_pipeline
 
 # 2. run the SQL analytics layer
@@ -114,7 +114,7 @@ pushes and pull requests to `main`.
 
 ## 🛠️ Tech Stack
 
-Python · SQL (SQLite) · Pandas · Streamlit · Plotly · Faker · Power BI (DAX, Power Query) · Docker · pytest
+Python · SQL (SQLite) · Pandas · Streamlit · Plotly · Power BI (DAX, Power Query) · Docker · pytest
 
 ## 📄 License
 

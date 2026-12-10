@@ -35,7 +35,7 @@ df = load_data()
 
 # Header & Overview
 st.title("🛒 FMCG Commercial Sales & Pricing Intelligence")
-st.markdown("Executive BI dashboard evaluating omnichannel revenue, promotional lift, and margin health.")
+st.markdown("Executive BI dashboard evaluating revenue by store cluster, promotional lift, and margin health.")
 
 # Sidebar Filters
 st.sidebar.header("Global Filters")

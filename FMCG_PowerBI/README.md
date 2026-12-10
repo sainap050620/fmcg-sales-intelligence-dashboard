@@ -31,52 +31,60 @@ mark `dim_date` as a date table, then paste the measures from `DAX_measures.dax`
 
 ## Check it against the SQL (expected values from the committed data)
 
-Headline KPIs with no filters: net revenue **129,566.76**, gross margin **52,464.10**,
-gross margin % **40.49%**, units **82,485**, orders **10,000**.
+The data is real (Dominick's Finer Foods scanner data, 1995, summarised per week, store cluster and promo flag); see the main README. Amounts are US dollars. "Orders" counts the 1,232 weekly summary rows, and "Channel" is the Dominick's store cluster.
+
+Headline KPIs with no filters: net revenue **111,570,739.25**, gross margin **29,060,238.23**,
+gross margin % **26.05%**, units **58,115,627**, orders **1,232**.
 
 **Channel performance (SQL query 1)**
 
 | Channel | Orders | Units | Net revenue | Gross margin | Margin % |
 |---|---|---|---|---|---|
-| Supermarket | 4,514 | 37,323 | 58,448.93 | 23,716.65 | 40.58% |
-| Discounter | 2,992 | 24,804 | 39,315.26 | 15,815.13 | 40.23% |
-| E-Commerce | 1,488 | 11,947 | 18,688.85 | 7,612.65 | 40.73% |
-| Convenience | 1,006 | 8,411 | 13,113.72 | 5,319.67 | 40.57% |
+| Store cluster D | 308 | 19,268,591 | 38,038,727.57 | 9,882,947.34 | 25.98% |
+| Store cluster A | 308 | 15,711,688 | 30,864,477.56 | 8,248,516.66 | 26.72% |
+| Store cluster C | 308 | 14,119,992 | 26,221,012.89 | 6,662,610.46 | 25.41% |
+| Store cluster B | 308 | 9,015,356 | 16,446,521.23 | 4,266,163.77 | 25.94% |
 
-**Month-over-month (SQL query 2)**
+**Month-over-month revenue (SQL query 2)**
 
-| Month | Net revenue | Previous month | MoM % |
+| Month | Revenue | Previous month | MoM % |
 |---|---|---|---|
-| 2025-01 | 11,500.89 |  |  |
-| 2025-02 | 9,973.28 | 11,500.89 | -13.28% |
-| 2025-03 | 11,273.58 | 9,973.28 | 13.04% |
-| 2025-04 | 10,062.38 | 11,273.58 | -10.74% |
-| 2025-05 | 10,636.41 | 10,062.38 | 5.70% |
-| 2025-06 | 10,338.79 | 10,636.41 | -2.80% |
-| 2025-07 | 11,459.25 | 10,338.79 | 10.84% |
-| 2025-08 | 10,939.51 | 11,459.25 | -4.54% |
-| 2025-09 | 12,126.87 | 10,939.51 | 10.85% |
-| 2025-10 | 10,769.56 | 12,126.87 | -11.19% |
-| 2025-11 | 9,342.45 | 10,769.56 | -13.25% |
-| 2025-12 | 11,143.79 | 9,342.45 | 19.28% |
+| 1995-01 | 8,990,568.36 |  |  |
+| 1995-02 | 7,632,563.49 | 8,990,568.36 | -15.10% |
+| 1995-03 | 10,789,478.97 | 7,632,563.49 | 41.36% |
+| 1995-04 | 9,067,222.13 | 10,789,478.97 | -15.96% |
+| 1995-05 | 8,127,509.99 | 9,067,222.13 | -10.36% |
+| 1995-06 | 11,487,536.00 | 8,127,509.99 | 41.34% |
+| 1995-07 | 8,279,594.31 | 11,487,536.00 | -27.93% |
+| 1995-08 | 11,564,243.91 | 8,279,594.31 | 39.67% |
+| 1995-09 | 9,598,184.23 | 11,564,243.91 | -17.00% |
+| 1995-10 | 6,969,270.55 | 9,598,184.23 | -27.39% |
+| 1995-11 | 10,245,941.66 | 6,969,270.55 | 47.02% |
+| 1995-12 | 8,818,625.65 | 10,245,941.66 | -13.93% |
 
 **Promotional lift (SQL query 3)**
 
+Each summary row holds only the promo-flagged (or only the non-promo) sales of one week and cluster, so this compares
+average units per summary row and is **not** a true promotional lift. It comes out negative here.
+
 | Category | Avg units promo | Avg units base | Promo lift % |
 |---|---|---|---|
-| Snacks | 13.53 | 6.57 | 105.93% |
-| Dairy | 13.40 | 6.53 | 105.19% |
-| Beverages | 13.29 | 6.52 | 103.82% |
+| Beverages | 68,774.19 | 87,697.54 | -21.58% |
+| Snacks | 19,927.14 | 36,166.14 | -44.90% |
+| Dairy | 23,799.69 | 45,710.83 | -47.93% |
 
 **Category contribution (SQL query 4)**
 
 | Category | Net revenue | % of total | Rank |
 |---|---|---|---|
-| Dairy | 49,500.55 | 38.20% | 1 |
-| Snacks | 46,011.26 | 35.51% | 2 |
-| Beverages | 34,054.95 | 26.28% | 3 |
+| Beverages | 58,472,243.05 | 52.41% | 1 |
+| Dairy | 29,133,821.47 | 26.11% | 2 |
+| Snacks | 23,964,674.73 | 21.48% | 3 |
 
 Data Quality page: all six checks should show PASS with 0 violations.
+
+> The figures above come from the real 1995 data and were computed with SQL on the committed CSVs. The Verification
+> section and screenshots below predate the switch from synthetic data and have not been re-run in Power BI Desktop.
 
 ## Verification
 
@@ -107,6 +115,6 @@ model match an independent calculation in pandas. The screenshots below come fro
 ## Notes
 
 - Measures are explicit (implicit measures are discouraged), so always use the measure, not the raw column.
-- `Revenue MoM %` is blank for January because there is no December 2024 in the data, same as `LAG()` in SQL.
+- `Revenue MoM %` is blank for January because there is no December 1994 in the data, same as `LAG()` in SQL.
 - The refresh uses `Web.Contents(..., [RelativePath = ...])` so the source stays a static URL
   and can be refreshed in the Power BI service later.

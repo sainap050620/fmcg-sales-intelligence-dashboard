@@ -1,5 +1,5 @@
 -- ====================================================================
--- Omnichannel Retail Commercial Analytics Queries
+-- Retail Commercial Analytics Queries
 -- Demonstrates: Multi-table Joins, CTEs, Window Functions, and Retail KPIs
 -- ====================================================================
 
