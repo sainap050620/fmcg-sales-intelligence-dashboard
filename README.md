@@ -57,8 +57,12 @@ The ETL step stops with a clear error before loading if the raw data breaks a bu
 ```
 === 3. Promotional Lift by Product Category ===
  Category  avg_units_promo  avg_units_base  promo_lift_pct
-   Snacks            13.53            6.57          105.93
+Beverages         68774.19        87697.54          -21.58
+   Snacks         19927.14        36166.14          -44.90
+    Dairy         23799.69        45710.83          -47.93
 ```
+
+Each row of the data is a weekly summary of either the promo-flagged or the non-promo sales, so this compares units per summary row and is not a true promotional lift.
 
 ## 📈 Power BI Version
 
