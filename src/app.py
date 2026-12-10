@@ -35,7 +35,7 @@ df = load_data()
 
 # Header & Overview
 st.title("🛒 FMCG Commercial Sales & Pricing Intelligence")
-st.markdown("Executive BI dashboard evaluating omnichannel revenue, promotional lift, and margin health.")
+st.markdown("Executive BI dashboard evaluating revenue by store cluster, promotional lift, and margin health.")
 
 # Sidebar Filters
 st.sidebar.header("Global Filters")
@@ -67,8 +67,8 @@ total_margin = filtered_df["GrossMargin"].sum()
 overall_margin_pct = (total_margin / total_revenue * 100) if total_revenue > 0 else 0
 total_units = filtered_df["UnitsSold"].sum()
 
-col1.metric("Net Revenue", f"€{total_revenue:,.2f}")
-col2.metric("Gross Margin", f"€{total_margin:,.2f}")
+col1.metric("Net Revenue", f"${total_revenue:,.2f}")
+col2.metric("Gross Margin", f"${total_margin:,.2f}")
 col3.metric("Gross Margin %", f"{overall_margin_pct:.1f}%")
 col4.metric("Units Sold", f"{total_units:,}")
 
@@ -85,7 +85,7 @@ with row1_col1:
         x="year_month", 
         y="NetRevenue", 
         markers=True,
-        labels={"year_month": "Month", "NetRevenue": "Revenue (€)"},
+        labels={"year_month": "Month", "NetRevenue": "Revenue (USD)"},
         title="Revenue by Billing Period"
     )
     st.plotly_chart(fig_monthly, width="stretch")
@@ -98,7 +98,7 @@ with row1_col2:
         x="Category", 
         y="NetRevenue", 
         color="Category",
-        labels={"NetRevenue": "Revenue (€)"},
+        labels={"NetRevenue": "Revenue (USD)"},
         title="Category Contribution"
     )
     st.plotly_chart(fig_cat, width="stretch")

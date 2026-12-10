@@ -1,5 +1,5 @@
 Channel,channel_id
-Discounter,1
-E-Commerce,2
-Supermarket,3
-Convenience,4
+Store cluster A,1
+Store cluster B,2
+Store cluster C,3
+Store cluster D,4

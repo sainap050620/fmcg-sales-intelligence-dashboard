@@ -1,5 +1,5 @@
 -- ====================================================================
--- Omnichannel Retail Commercial Analytics Queries
+-- Retail Commercial Analytics Queries
 -- Demonstrates: Multi-table Joins, CTEs, Window Functions, and Retail KPIs
 -- ====================================================================
 
@@ -8,13 +8,13 @@ SELECT
     c.Channel,
     COUNT(f.TransactionID) AS total_orders,
     SUM(f.UnitsSold) AS total_units_sold,
-    ROUND(SUM(f.NetRevenue), 2) AS net_revenue_eur,
-    ROUND(SUM(f.GrossMargin), 2) AS gross_margin_eur,
+    ROUND(SUM(f.NetRevenue), 2) AS net_revenue_usd,
+    ROUND(SUM(f.GrossMargin), 2) AS gross_margin_usd,
     ROUND((SUM(f.GrossMargin) / NULLIF(SUM(f.NetRevenue), 0)) * 100, 2) AS margin_pct
 FROM fact_sales f
 JOIN dim_channel c ON f.channel_id = c.channel_id
 GROUP BY c.Channel
-ORDER BY net_revenue_eur DESC;
+ORDER BY net_revenue_usd DESC;
 
 -- 2. Month-over-Month (MoM) Growth using Window Functions (LAG)
 WITH monthly_sales AS (
@@ -64,7 +64,7 @@ WITH category_totals AS (
 )
 SELECT 
     Category,
-    ROUND(category_revenue, 2) AS revenue_eur,
+    ROUND(category_revenue, 2) AS revenue_usd,
     ROUND(
         (category_revenue / SUM(category_revenue) OVER ()) * 100, 
         2
