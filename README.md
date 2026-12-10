@@ -74,6 +74,16 @@ The ETL step stops with a clear error before loading if the raw data breaks a bu
 Open `FMCG_Sales_Intelligence.pbip` in Power BI Desktop and click **Refresh**. See the
 [Power BI guide](FMCG_PowerBI/README.md) for setup, expected figures and all report pages.
 
+## 📚 Dataset
+
+| | |
+|---|---|
+| **Name** | Dominick's Dataset: weekly store-level scanner data from Dominick's Finer Foods (Chicago) |
+| **Source** | [Kilts Center for Marketing, University of Chicago Booth School of Business](https://www.chicagobooth.edu/research/kilts/research-data/dominicks) |
+| **Used** | Calendar year 1995; movement files for soft drinks, beer, snack crackers, cookies and cheese, plus the store file for store clusters |
+| **Terms** | For academic research purposes only; users must acknowledge the Kilts Center for Marketing at the University of Chicago Booth School of Business |
+| **In this repo** | Only the weekly summary `data/raw_fmcg_data.csv` (1,232 rows) and the star schema in `data/processed/`. The raw files are not stored; `python -m data.dominicks --refresh` downloads them. |
+
 ## 🚀 Quickstart
 
 ```bash
